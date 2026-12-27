@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="14" fill="#05070d"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#ff1e42" stroke-opacity="0.7" stroke-width="2"/>
+  <text x="32" y="40" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" fill="#ffffff">
+    <tspan fill="#ff4d6d">/</tspan>UA
+  </text>
+</svg>
