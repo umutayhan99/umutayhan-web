@@ -42,80 +42,78 @@ export const PROJECTS: ProjectItem[] = [
     year: "2026",
     repoUrl: "https://github.com/umutayhan99/kithue",
     liveUrl: "https://kithue.vercel.app",
-    entryFile: "supabase/schema.sql",
+    entryFile: "supabase/harden_grants.sql",
     techStack: [
       "PostgreSQL",
       "Supabase REST API",
       "JavaScript",
       "HTML5",
-      "Tailwind CSS",
+      "Tailwind CSS v4",
       "GitHub Actions",
       "Vercel",
-      "RLS & CSP",
+      "RLS / CSP / SEO",
     ],
     setupCommands: [
       "git clone https://github.com/umutayhan99/kithue.git",
       "cd kithue",
-      "# Configure Supabase project URL & public anon key",
+      "# Configure Supabase project URL & public publishable key",
       "# Open index.html via Live Server or deploy to Vercel",
     ],
     previewLanguage: "sql",
-    previewSnippet: `-- Read-only public policy (Supabase PostgreSQL RLS)
-ALTER TABLE public.jerseys ENABLE ROW LEVEL SECURITY;
+    previewSnippet: `-- Defense-in-depth least-privilege lockdown (ARC // 02)
+REVOKE INSERT, UPDATE, DELETE, TRUNCATE, TRIGGER, REFERENCES
+  ON TABLE public.kits
+  FROM anon, authenticated, PUBLIC;
 
-CREATE POLICY "Allow public read-only catalog access"
-  ON public.jerseys
-  FOR SELECT
-  TO anon, authenticated
-  USING (true);
+GRANT SELECT ON TABLE public.kits TO anon, authenticated;
 
--- Multi-dimensional filter: color x league x retro archive`,
+-- RLS already limits public access to SELECT only`,
     locales: {
       tr: {
         title: "Kithue",
-        shortTag: "CANLI // KATALOG",
+        shortTag: "ARC 02 // CANLI",
         tagline:
-          "PostgreSQL ve Supabase REST API ile gerçek zamanlı çok boyutlu futbol formaları kataloğu.",
+          "6 büyük ligden 96 futbol formasını renk harmonisi ve Hue Matcher ile kataloglayan ARC 02 canlı arşiv.",
         summary:
-          "8 renk matrisi, 6 lig, takım ve retro arşiv boyutlarında anlık filtreleme sunan, sayfa yenilemesiz çift dilli (TR/EN) canlı web platformu.",
+          "Dark Bento Stadium HUD v2 arayüzü, 3D pedastal kartları, 8 renk spektrum barı, segmentli VEYA/VE kesişim filtresi ve 6 statik SEO lig sayfasıyla çift dilli (TR/EN) canlı web platformu.",
         problem:
-          "Farklı liglere, sezonlara ve renk paletlerine dağılmış futbol forması arşivlerini hızlı, güvenli ve ek sunucu maliyeti olmadan sorgulanabilir hale getirmem gerekiyordu.",
+          "Farklı liglere, sezonlara ve renk paletlerine dağılmış futbol forması arşivlerini hızlı, güvenli, Google tarafından taranabilir ve ek sunucu maliyeti olmadan sorgulanabilir hale getirmem gerekiyordu.",
         solution:
-          "Supabase (PostgreSQL + REST API) arka ucunu Vercel üzerinde statik ön yüzle birleştirdim. Salt okunur Row Level Security (RLS), katı Content Security Policy (CSP), HTTPS bağlantı doğrulaması ve HTML sanitization ile güvenliği sıkılaştırdım; 3 günlük zamanlanmış GitHub Actions iş akışıyla veri tabanının kesintisiz aktif kalmasını otomatikleştirdim.",
+          "Supabase (PostgreSQL + REST API) arka ucunu Vercel üzerinde sıfır çalışma zamanlı derlenmiş Tailwind CSS v4 ön yüzüyle birleştirdim. Postgres üzerinde INSERT/UPDATE/DELETE/TRUNCATE/TRIGGER/REFERENCES yetkilerini kaldırıp yalnız SELECT + RLS bıraktım; sıkı CSP, HSTS, X-Frame-Options, COOP başlıkları, takip parametresi temizliği ve 6 statik /lig/* SEO sayfası ile JSON-LD @graph + llms.txt ekledim.",
         architectureHighlights: [
-          "8 renk matrisi, 6 lig, takım ve retro arşiv kategorileri arasında gerçek zamanlı çok boyutlu filtreleme.",
-          "Salt okunur PostgreSQL RLS politikaları, katı CSP başlıkları, HTTPS doğrulaması ve HTML sanitization.",
-          "Sayfa yenilemesi gerektirmeyen çift dilli (TR/EN) arayüz ve hızlı istemci tarafı durum yönetimi.",
-          "Ücretsiz katman veritabanının uykuya geçmesini önleyen 3 günlük zamanlanmış GitHub Actions keep-alive otomasyonu.",
+          "90 kulüp ve 96 formayı 8 renk matrisi, segmentli VEYA/VE mantığı ve Hue Matcher kombin paletiyle gerçek zamanlı filtreleme.",
+          "En az yetki (least-privilege) PostgreSQL kilitleri (yalnız SELECT + RLS), sıkı CSP, HSTS/COOP/XFO başlıkları ve HTTPS-only görsel/mağaza doğrulaması.",
+          "6 büyük lig için JS gerektirmeyen statik arşiv sayfaları (/lig/*), JSON-LD (@graph + FAQPage + SearchAction), hreflang, sitemap.xml ve llms.txt.",
+          "3 günlük keep-alive ve haftalık kırık link/görsel sağlık taraması çalıştıran en az yetkili (permissions: {}) GitHub Actions otomasyonları.",
         ],
         metrics: [
+          { label: "Arşiv Kapsamı", value: "96 Forma / 90 Kulüp" },
           { label: "Filtre Matrisi", value: "8 Renk × 6 Lig" },
-          { label: "Dil Desteği", value: "TR / EN" },
-          { label: "Otomasyon", value: "3 Günlük Cron" },
+          { label: "Dil & SEO", value: "TR/EN + 6 Lig SEO" },
         ],
         setupLabel: "Yerel Kurulum",
       },
       en: {
         title: "Kithue",
-        shortTag: "LIVE // CATALOG",
+        shortTag: "ARC 02 // LIVE",
         tagline:
-          "Real-time multi-dimensional football jersey catalog powered by PostgreSQL and Supabase REST API.",
+          "ARC 02 football kit archive indexing 96 shirts across 6 major leagues by color harmony and Hue Matcher.",
         summary:
-          "Production web platform supporting instant filtering across an 8-color matrix, 6 leagues, team, and retro archive categories with a reload-free bilingual (TR/EN) UI.",
+          "Bilingual (TR/EN) production web platform featuring a Dark Bento Stadium HUD v2 UI, 3D matte pedestals, continuous 8-color spectrum bar, segmented OR/AND filtering, and 6 static SEO league pages.",
         problem:
-          "Football jersey archives scattered across leagues, eras, and color schemes needed a fast, secure, and zero-overhead way to query and explore without maintaining a heavy backend server.",
+          "Football jersey archives scattered across leagues, eras, and color schemes needed a fast, hardened, crawlable, and zero-overhead way to query and explore without maintaining a heavy backend server.",
         solution:
-          "Paired a Supabase (PostgreSQL + REST API) backend with a Vercel-hosted front end. Hardened security with read-only Row Level Security (RLS), strict Content Security Policy (CSP), HTTPS link validation, and HTML sanitization, while keeping database continuity automated with a 3-day scheduled GitHub Actions workflow.",
+          "Paired a Supabase (PostgreSQL + REST API) backend with a Vercel-hosted, zero-runtime compiled Tailwind CSS v4 frontend. Locked down Postgres table privileges to SELECT-only alongside RLS, added strict CSP, HSTS, X-Frame-Options, COOP headers, tracking-param stripping, 6 static /lig/* SEO landing pages, JSON-LD @graph, and llms.txt.",
         architectureHighlights: [
-          "Real-time multi-dimensional filtering across an 8-color matrix, 6 leagues, team, and retro archive categories.",
-          "Hardened with read-only PostgreSQL RLS policies, strict CSP headers, HTTPS validation, and HTML sanitization.",
-          "Reload-free bilingual (TR/EN) interface with responsive Tailwind CSS layout.",
-          "Automated 3-day scheduled GitHub Actions keep-alive workflow to maintain database availability.",
+          "Real-time filtering of 90 clubs and 96 transparent-cutout kits via an 8-color matrix, segmented OR/AND logic, and Hue Matcher outfit palettes.",
+          "Least-privilege PostgreSQL grants (SELECT-only + RLS), strict CSP, HSTS/COOP/XFO headers, and HTTPS-only image and store URL validation.",
+          "6 pre-rendered JS-free league SEO pages (/lig/*), JSON-LD (@graph + FAQPage + SearchAction), hreflang, sitemap.xml, and llms.txt.",
+          "Least-privilege (permissions: {}) GitHub Actions workflows for 3-day keep-alive pings and weekly broken image/link health checks.",
         ],
         metrics: [
+          { label: "Archive Scope", value: "96 Kits / 90 Clubs" },
           { label: "Filter Matrix", value: "8 Colors × 6 Leagues" },
-          { label: "Localization", value: "TR / EN" },
-          { label: "Automation", value: "3-Day Cron" },
+          { label: "i18n & SEO", value: "TR/EN + 6 League Pages" },
         ],
         setupLabel: "Quick Start",
       },
