@@ -1,6 +1,6 @@
 # umutayhan-web
 
-Personal software engineering portfolio website — live at **[umutayhan-web.vercel.app](https://umutayhan-web.vercel.app)**.
+Personal software engineering portfolio website — live at **[www.umutayhan.me](https://www.umutayhan.me)**.
 
 ## Overview
 

@@ -90,7 +90,7 @@ export default function OpenGraphImage() {
             color: "#d4d4d8",
           }}
         >
-          <span>umutayhan-web.vercel.app</span>
+          <span>umutayhan.me</span>
           <span style={{ color: "#ff4d6d" }}>Kayseri, Türkiye · TR / EN</span>
         </div>
       </div>

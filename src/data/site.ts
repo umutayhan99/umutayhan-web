@@ -6,7 +6,7 @@ export const SITE = {
   lastName: "Ayhan",
   location: "Kayseri, Türkiye",
   email: "umut.ayhan944@gmail.com",
-  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://umutayhan-web.vercel.app",
+  baseUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://www.umutayhan.me",
   portraitPath: "/images/umut-ayhan.jpg",
   handles: {
     github: "@umutayhan99",
